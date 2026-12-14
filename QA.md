@@ -15,3 +15,5 @@ Automated arithmetic checks compare all4,260schema-accepted browser consumer out
 Manual gaps: no spoken screen-reader session, complete keyboard traversal, OS reduced-motion emulation,200%browser zoom or print rendering. Contrast measurements are palette-level, not an exhaustive rendered-state/SVG audit. Selected UI skill guidance informed the hierarchy, typography, SVG explanation, progressive disclosure, explicit error/empty states and separate annotation workflow; no full skill-checklist or human usability claim.
 
 Final pre-publication cross-check: RFC9557 offset metadata is shown and exported separately from the frozen legacy marker. Native selected Z/Z case shows unknown-local-offset interpretation; actual downloaded packet preserves the original empty legacy-marker array and both new metadata entries. Original numeric results remain unchanged.
+
+Before publication completion, an additional independent recount checks all2,800microsecond tuples by integer quantization and recomputes the primary,triage and string-order counts for both source families. First/fresh aggregate-check reports match.

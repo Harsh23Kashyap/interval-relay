@@ -1,0 +1,34 @@
+{
+  "microsecond_tuples_independently_checked": 2800,
+  "aggregate_recount": {
+    "omh": {
+      "primary": {
+        "exact_eligible": 2800,
+        "exact_all_exact": 2800,
+        "microsecond_eligible": 2800,
+        "microsecond_all_exact": 2156
+      },
+      "triage": {
+        "temporal_order_rejected": 1008,
+        "resolved": 2800,
+        "needs_policy": 452
+      },
+      "string_order_disagreements": 388
+    },
+    "ieee": {
+      "primary": {
+        "exact_eligible": 2800,
+        "exact_all_exact": 2800,
+        "microsecond_eligible": 2800,
+        "microsecond_all_exact": 2156
+      },
+      "triage": {
+        "temporal_order_rejected": 1008,
+        "resolved": 2800,
+        "needs_policy": 448
+      },
+      "string_order_disagreements": 388
+    }
+  },
+  "all_passed": true
+}
