@@ -1,0 +1,80 @@
+[
+  {
+    "source": "omh",
+    "path": "test-data/omh/time-interval/1.0/shouldFail/duration-only.json",
+    "accepted": false,
+    "matches_source_contract": true
+  },
+  {
+    "source": "omh",
+    "path": "test-data/omh/time-interval/1.0/shouldFail/empty-document.json",
+    "accepted": false,
+    "matches_source_contract": true
+  },
+  {
+    "source": "omh",
+    "path": "test-data/omh/time-interval/1.0/shouldFail/end-time-only.json",
+    "accepted": false,
+    "matches_source_contract": true
+  },
+  {
+    "source": "omh",
+    "path": "test-data/omh/time-interval/1.0/shouldFail/part-of-day-only.json",
+    "accepted": false,
+    "matches_source_contract": true
+  },
+  {
+    "source": "omh",
+    "path": "test-data/omh/time-interval/1.0/shouldFail/start-time-only.json",
+    "accepted": false,
+    "matches_source_contract": true
+  },
+  {
+    "source": "omh",
+    "path": "test-data/omh/time-interval/1.0/shouldPass/date-part-of-day.json",
+    "accepted": true,
+    "matches_source_contract": true
+  },
+  {
+    "source": "omh",
+    "path": "test-data/omh/time-interval/1.0/shouldPass/duration-end-time.json",
+    "accepted": true,
+    "matches_source_contract": true
+  },
+  {
+    "source": "omh",
+    "path": "test-data/omh/time-interval/1.0/shouldPass/start-time-duration.json",
+    "accepted": true,
+    "matches_source_contract": true
+  },
+  {
+    "source": "omh",
+    "path": "test-data/omh/time-interval/1.0/shouldPass/start-time-earlier-than-end-time.json",
+    "accepted": true,
+    "matches_source_contract": true
+  },
+  {
+    "source": "omh",
+    "path": "test-data/omh/time-interval/1.0/shouldPass/start-time-later-than-end-time.json",
+    "accepted": true,
+    "matches_source_contract": true
+  },
+  {
+    "source": "ieee",
+    "path": "sample_data/utility/time-interval-sample-data-three.json",
+    "accepted": true,
+    "matches_source_contract": true
+  },
+  {
+    "source": "ieee",
+    "path": "sample_data/utility/time-interval-sample-data-two.json",
+    "accepted": true,
+    "matches_source_contract": true
+  },
+  {
+    "source": "ieee",
+    "path": "sample_data/utility/time-interval-sample-data.json",
+    "accepted": true,
+    "matches_source_contract": true
+  }
+]

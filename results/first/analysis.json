@@ -1,0 +1,49 @@
+{
+  "case_count": 4267,
+  "source_contracts": 13,
+  "counts": {
+    "omh": {
+      "accepted": 4260,
+      "reference_temporal_order_rejected": 1008,
+      "exact_state_temporal_order_rejected": 1008,
+      "microsecond_state_temporal_order_rejected": 1008,
+      "reference_resolved": 2800,
+      "exact_state_resolved": 2800,
+      "microsecond_state_resolved": 2800,
+      "string_order_disagreements": 388,
+      "reference_needs_policy": 452,
+      "exact_state_needs_policy": 452,
+      "microsecond_state_needs_policy": 452,
+      "schema_rejected": 7
+    },
+    "ieee": {
+      "accepted": 4256,
+      "reference_temporal_order_rejected": 1008,
+      "exact_state_temporal_order_rejected": 1008,
+      "microsecond_state_temporal_order_rejected": 1008,
+      "reference_resolved": 2800,
+      "exact_state_resolved": 2800,
+      "microsecond_state_resolved": 2800,
+      "string_order_disagreements": 388,
+      "reference_needs_policy": 448,
+      "exact_state_needs_policy": 448,
+      "microsecond_state_needs_policy": 448,
+      "schema_rejected": 11
+    }
+  },
+  "primary": {
+    "omh": {
+      "exact_eligible": 2800,
+      "exact_all_exact": 2800,
+      "microsecond_eligible": 2800,
+      "microsecond_all_exact": 2156
+    },
+    "ieee": {
+      "exact_eligible": 2800,
+      "exact_all_exact": 2800,
+      "microsecond_eligible": 2800,
+      "microsecond_all_exact": 2156
+    }
+  },
+  "interpretation": "Finite authored interoperability fixtures; not prevalence, clinical outcomes, standards certification or a schema vulnerability claim."
+}

@@ -1,0 +1,3 @@
+from pathlib import Path
+import json,hashlib
+p=Path('.');cases=json.loads((p/'cohort.json').read_text())['rows'];results=json.loads((p/'results/first/cases.json').read_text());rows=[dict(c,result=r) for c,r in zip(cases,results)];d={'rows':rows,'analysis':json.loads((p/'results/first/analysis.json').read_text()),'source_pins':{'omh':'df386000a93a35c1d7f33a023f759e41202a7d3d','ieee':'b24bdef4fdc1ad89c36b3e6e7dec2e9744360c32'},'protocol_commit':'568b69e','seal_commit':'9b223ca','paper':'https://doi.org/10.2196/jmir.2152'};raw=json.dumps(d,separators=(',',':')).encode();(p/'website/study.json').write_bytes(raw);(p/'website/manifest.json').write_text(json.dumps({'study.json':hashlib.sha256(raw).hexdigest()})+'\n');print(len(rows),len(raw),'bytes')

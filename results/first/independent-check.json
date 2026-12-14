@@ -1,0 +1,7 @@
+{
+  "authored_cases_independently_checked": 4267,
+  "all_exact_states_and_resolved_tuples_match": true,
+  "unknown_offset_flags_preserved": true,
+  "sealed_inputs_unchanged": true,
+  "passed": true
+}

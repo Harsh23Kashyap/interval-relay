@@ -1,0 +1,130 @@
+[
+  {
+    "source": "omh",
+    "path": "test-data/omh/time-interval/1.0/shouldFail/duration-only.json",
+    "expected_schema_accept": false,
+    "document": {
+      "duration": {
+        "unit": "h",
+        "value": 7.6
+      }
+    }
+  },
+  {
+    "source": "omh",
+    "path": "test-data/omh/time-interval/1.0/shouldFail/empty-document.json",
+    "expected_schema_accept": false,
+    "document": {}
+  },
+  {
+    "source": "omh",
+    "path": "test-data/omh/time-interval/1.0/shouldFail/end-time-only.json",
+    "expected_schema_accept": false,
+    "document": {
+      "end_date_time": "2013-02-05T07:25:00Z"
+    }
+  },
+  {
+    "source": "omh",
+    "path": "test-data/omh/time-interval/1.0/shouldFail/part-of-day-only.json",
+    "expected_schema_accept": false,
+    "document": {
+      "part_of_day": "morning"
+    }
+  },
+  {
+    "source": "omh",
+    "path": "test-data/omh/time-interval/1.0/shouldFail/start-time-only.json",
+    "expected_schema_accept": false,
+    "document": {
+      "start_date_time": "2013-02-05T07:25:00Z"
+    }
+  },
+  {
+    "source": "omh",
+    "path": "test-data/omh/time-interval/1.0/shouldPass/date-part-of-day.json",
+    "expected_schema_accept": true,
+    "document": {
+      "date": "2013-02-05",
+      "part_of_day": "evening"
+    }
+  },
+  {
+    "source": "omh",
+    "path": "test-data/omh/time-interval/1.0/shouldPass/duration-end-time.json",
+    "expected_schema_accept": true,
+    "document": {
+      "duration": {
+        "value": 10,
+        "unit": "d"
+      },
+      "end_date_time": "2013-02-05T07:35:00Z"
+    }
+  },
+  {
+    "source": "omh",
+    "path": "test-data/omh/time-interval/1.0/shouldPass/start-time-duration.json",
+    "expected_schema_accept": true,
+    "document": {
+      "start_date_time": "2013-02-05T07:25:00Z",
+      "duration": {
+        "value": 10,
+        "unit": "d"
+      }
+    }
+  },
+  {
+    "source": "omh",
+    "path": "test-data/omh/time-interval/1.0/shouldPass/start-time-earlier-than-end-time.json",
+    "expected_schema_accept": true,
+    "document": {
+      "start_date_time": "2013-02-05T07:25:00Z",
+      "end_date_time": "2013-02-05T07:35:00Z"
+    }
+  },
+  {
+    "source": "omh",
+    "path": "test-data/omh/time-interval/1.0/shouldPass/start-time-later-than-end-time.json",
+    "expected_schema_accept": true,
+    "document": {
+      "start_date_time": "2013-02-05T07:35:00Z",
+      "end_date_time": "2013-02-05T07:25:00Z"
+    }
+  },
+  {
+    "source": "ieee",
+    "path": "sample_data/utility/time-interval-sample-data-three.json",
+    "expected_schema_accept": true,
+    "document": {
+      "start_date_time": "2020-02-05T07:35:00-08:00",
+      "duration": {
+        "value": 10,
+        "unit": "h"
+      }
+    }
+  },
+  {
+    "source": "ieee",
+    "path": "sample_data/utility/time-interval-sample-data-two.json",
+    "expected_schema_accept": true,
+    "document": {
+      "start_date_time": "2020-02-05T07:35:00-08:00",
+      "duration": {
+        "value": 10,
+        "unit": "h"
+      }
+    }
+  },
+  {
+    "source": "ieee",
+    "path": "sample_data/utility/time-interval-sample-data.json",
+    "expected_schema_accept": true,
+    "document": {
+      "duration": {
+        "value": 10,
+        "unit": "d"
+      },
+      "end_date_time": "2020-02-05T07:35:00-08:00"
+    }
+  }
+]

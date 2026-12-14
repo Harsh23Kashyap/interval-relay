@@ -1,0 +1,9 @@
+{
+  "first_fresh_byte_identical": {
+    "analysis.json": true,
+    "cases.json": true,
+    "official-contracts.json": true,
+    "independent-check.json": true
+  },
+  "all_sealed_inputs_unchanged": true
+}

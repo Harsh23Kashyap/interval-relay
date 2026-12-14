@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Interval Relay — preserve the time you received</title>
+    <meta
+      name="description"
+      content="An independent Open mHealth and IEEE interval-consumer study with exact temporal normalization, saved evidence and a local calculator."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to interval desk</a>
+    <header>
+      <a href="#">Interval Relay</a
+      ><span>Harsh Kashyap / Data interoperability</span
+      ><label
+        >Text size<select id="scale" aria-label="Text size">
+          <option value="1">Standard</option>
+          <option value="1.15">Larger</option>
+          <option value="1.3">Largest</option>
+        </select></label
+      >
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">
+          An independent Open mHealth architecture extension
+        </p>
+        <h1>Preserve the time<br />you received.</h1>
+        <p class="lead">
+          A timestamp can pass a schema and still need careful interpretation.
+          Keep the offset, the precision and the policy visible at the handoff.
+        </p>
+        <p>
+          In this authored suite, an exact consumer preserves all 2,800
+          resolvable interval tuples. A microsecond-resolution consumer
+          preserves 2,156. Both make the same temporal triage decisions; the
+          difference is precision.
+        </p>
+        <a class="primary" href="#desk">Inspect an interval</a>
+        <p class="small">
+          4,267 generated fixtures. Legacy Open mHealth and its IEEE successor.
+          No patient data, clinical validation or standards certification.
+        </p>
+      </section>
+      <section id="desk">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The input stays intact</p>
+            <h2>Follow the handoff.</h2>
+          </div>
+          <div class="sources" aria-label="Saved schema gate">
+            <button id="omh" aria-pressed="false">Legacy Open mHealth</button
+            ><button id="ieee" aria-pressed="true">IEEE snapshot</button>
+          </div>
+        </div>
+        <p id="status" role="status">Loading and verifying the fixed study…</p>
+        <button id="retry" hidden>Retry loading</button>
+        <div id="workspace" hidden>
+          <div class="workbench">
+            <aside aria-label="Case library">
+              <label for="search">Find a case or timestamp</label
+              ><input id="search" type="search" placeholder="T0001 or +05:30" />
+              <div id="filters" class="filters"></div>
+              <p id="count" role="status"></p>
+              <p><a href="#selected-interval">View selected interval</a></p>
+              <div id="cases" class="case-list"></div>
+              <div class="actions">
+                <button id="previous">Previous page</button
+                ><button id="next">Next page</button
+                ><button id="reset">Reset search</button>
+              </div>
+            </aside>
+            <div class="detail" id="selected-interval">
+              <p id="case-context"></p>
+              <h3 id="case-title"></h3>
+              <p id="case-state" role="status"></p>
+              <dl id="source-times" class="source-times"></dl>
+              <div id="diagram" class="diagram"></div>
+              <button id="explain">Explain this handoff</button>
+              <p id="explanation"></p>
+              <div id="tuple" class="table-scroll"></div>
+              <details>
+                <summary>Original document and saved consumer evidence</summary>
+                <pre id="raw"></pre>
+                <button id="copy">Copy original JSON</button>
+                <p id="copy-status" role="status"></p>
+              </details>
+              <details>
+                <summary>Interpret a bounded example locally</summary>
+                <p>
+                  This calculator runs the exact consumer profile. It does not
+                  run either complete upstream JSON Schema validator. Use the
+                  repository's Python gate for schema validation. No source
+                  document is repaired or uploaded.
+                </p>
+                <div
+                  id="modes"
+                  class="actions"
+                  aria-label="Example representation"
+                ></div>
+                <label for="start">Start timestamp</label
+                ><input id="start" value="2024-03-01T05:00:00+05:30" /><label
+                  for="end"
+                  >End timestamp</label
+                ><input id="end" value="2024-02-29T19:31:00-04:00" />
+                <div id="duration-fields">
+                  <label for="duration">Duration value</label
+                  ><input id="duration" value="0.001" /><label for="unit"
+                    >Duration unit</label
+                  ><select id="unit">
+                    <option>ps</option>
+                    <option>ns</option>
+                    <option>us</option>
+                    <option>ms</option>
+                    <option>sec</option>
+                    <option>min</option>
+                    <option>h</option>
+                    <option>d</option>
+                    <option>wk</option>
+                    <option>Mo</option>
+                    <option>yr</option>
+                  </select>
+                </div>
+                <div class="actions">
+                  <button id="interpret">Interpret example</button
+                  ><button id="load-case">Use selected case</button
+                  ><button id="restore">Restore saved case</button>
+                </div>
+                <p id="custom-status" role="status"></p>
+              </details>
+              <div class="notes">
+                <label for="note">Handoff note</label
+                ><textarea id="note" rows="3"></textarea>
+                <div class="actions">
+                  <button id="save">Save note locally</button
+                  ><button id="cancel">Cancel note edits</button
+                  ><button id="export">Export evidence packet</button>
+                </div>
+                <p id="note-status" role="status"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <p class="eyebrow">A finite interoperability suite</p>
+        <h2>What changed, exactly?</h2>
+        <div id="aggregate"></div>
+        <p>
+          These fixtures deliberately exercise offsets, fractional seconds and
+          duration units. Their frequencies are design choices, not estimates of
+          errors in deployed systems. The microsecond consumer is a
+          precision-limited comparator, not an upstream implementation.
+        </p>
+        <details>
+          <summary>Temporal triage and unresolved policies</summary>
+          <p id="triage"></p>
+          <p>
+            The consumer does not guess how this application should interpret
+            month/year units or legacy parts of the day. It preserves the input
+            and requests a policy. Fixed days and weeks mean 86,400 and 604,800
+            seconds in this profile; no regional daylight-saving rules are
+            inferred.
+          </p>
+        </details>
+        <details>
+          <summary>Why schema acceptance is a separate result</summary>
+          <p>
+            Open mHealth deliberately delegates most cross-field temporal
+            constraints to the application. Its official test fixtures even
+            include a reversed interval that is expected to pass the schema.
+            This project adds a consumer check; it does not describe that design
+            as a vulnerability.
+          </p>
+          <p>
+            The pinned legacy schemas are deprecated in favor of IEEE 1752.1.
+            Both snapshots are evaluated offline with date-time format checking
+            enabled. Four imprecise legacy fixtures are outside the IEEE
+            interval shape. All 13 official source contract fixtures retain
+            their expected schema pass/fail results.
+          </p>
+        </details>
+        <details>
+          <summary>Paper, protocol, exact checks and attribution</summary>
+          <p>
+            The study builds on Chen and colleagues' modular Open mHealth
+            architecture. It does not reproduce a clinical experiment. The
+            source article, schema design documentation, relevant schemas and
+            tests were read; paper figure pixels were not inspected and local
+            article retrieval failed.
+          </p>
+          <p>
+            <a href="https://doi.org/10.2196/jmir.2152"
+              >Making Sense of Mobile Health Data — Chen et al., JMIR 2012</a
+            >
+          </p>
+          <p>
+            <a
+              href="https://www.openmhealth.org/documentation/schema-docs/schema-design-principles/"
+              >Open mHealth schema design principles</a
+            >
+          </p>
+          <p>
+            <a href="https://github.com/Harsh23Kashyap/interval-relay"
+              >Frozen protocol, source notices, independent checker and
+              results</a
+            >
+          </p>
+          <p>
+            Source schemas retain their Apache 2.0 notices. IEEE repository
+            material is provided as-is and may evolve; this page does not
+            certify standards compliance. The exact consumer was checked using a
+            separate integer civil-date algorithm, then reproduced unchanged.
+          </p>
+          <p>
+            The offset display separately applies RFC 9557: Z and -00:00
+            indicate unknown local offset; +00:00 retains the preferred-UTC
+            convention. Frozen outputs retain their legacy marker and original
+            source strings.
+            <a href="https://www.rfc-editor.org/rfc/rfc9557.html#section-2"
+              >Offset interpretation update</a
+            >.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      Harsh Kashyap · Software interpretation only. Examples and notes stay in
+      this browser.
+    </footer>
+  </body>
+</html>
